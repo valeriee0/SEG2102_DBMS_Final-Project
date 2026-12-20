@@ -1,0 +1,109 @@
+{
+  "mongodb_version": "8.0.40",
+  "python_version": "3.13.18",
+  "database": "indexlab_practice",
+  "collection": "practice_orders",
+  "doc_count": 100000,
+  "budget_k": 5,
+  "alpha": 0.05,
+  "beta": 0.5,
+  "write_sample": 500,
+  "runtime_seconds": 26.1267,
+  "selected_indexes": [
+    {
+      "round": 1,
+      "keys": [
+        [
+          "status",
+          1
+        ],
+        [
+          "created_at",
+          -1
+        ]
+      ],
+      "index_name": "status_1_created_at_-1",
+      "benefit_docs": 3249380,
+      "benefit_pct": 40.62,
+      "size_mb": 1.145,
+      "write_overhead_pct": 149.59,
+      "score": 0.225002
+    },
+    {
+      "round": 2,
+      "keys": [
+        [
+          "customer_id",
+          1
+        ],
+        [
+          "created_at",
+          -1
+        ]
+      ],
+      "index_name": "customer_id_1_created_at_-1",
+      "benefit_docs": 1999880,
+      "benefit_pct": 42.1,
+      "size_mb": 1.988,
+      "write_overhead_pct": 0.0,
+      "score": 0.382906
+    },
+    {
+      "round": 3,
+      "keys": [
+        [
+          "category",
+          1
+        ],
+        [
+          "status",
+          1
+        ],
+        [
+          "created_at",
+          -1
+        ]
+      ],
+      "index_name": "category_1_status_1_created_at_-1",
+      "benefit_docs": 1042510,
+      "benefit_pct": 37.9,
+      "size_mb": 1.176,
+      "write_overhead_pct": 9.36,
+      "score": 0.3428
+    },
+    {
+      "round": 4,
+      "keys": [
+        [
+          "created_at",
+          1
+        ]
+      ],
+      "index_name": "created_at_1",
+      "benefit_docs": 973220,
+      "benefit_pct": 56.97,
+      "size_mb": 1.094,
+      "write_overhead_pct": 5.53,
+      "score": 0.526385
+    },
+    {
+      "round": 5,
+      "keys": [
+        [
+          "status",
+          1
+        ],
+        [
+          "price",
+          1
+        ]
+      ],
+      "index_name": "status_1_price_1",
+      "benefit_docs": 236320,
+      "benefit_pct": 32.15,
+      "size_mb": 1.648,
+      "write_overhead_pct": 26.39,
+      "score": 0.264759
+    }
+  ]
+}
