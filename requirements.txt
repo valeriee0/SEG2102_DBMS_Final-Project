@@ -13,3 +13,5 @@ pymongo==4.20.3
 pyparsing==3.3.4
 python-dateutil==4.0.0
 tzdata==2026.6
+pymongo==4.20.3
+pandas==2.2.3
