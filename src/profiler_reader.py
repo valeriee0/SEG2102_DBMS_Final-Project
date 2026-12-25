@@ -23,17 +23,19 @@ def disable_profiler(db) -> dict:
 
 
 def read_profiled_queries(db, coll_name: str) -> list[dict]:
-    """Fetch logged find queries for db.coll_name, excluding explain calls."""
+    """Fetch captured find commands for the specified collection."""
     ns = f"{db.name}.{coll_name}"
-    cursor = db["system.profile"].find(
-        {
-            "ns": ns,
-            "op": "query",
-            "command.find": coll_name,
-            "command.explain": {"$exists": False},
-        }
-    )
+
+    cursor = db["system.profile"].find({
+        "ns": ns,
+        "$or": [
+            {"command.find": coll_name},
+            {"command.filter": {"$exists": True}, "command.find": {"$exists": True}},
+        ],
+    })
+
     return list(cursor)
+
 
 
 if __name__ == "__main__":
