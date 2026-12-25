@@ -30,7 +30,7 @@ The project uses a synthetically generated e-commerce orders dataset.
 | Database | `indexlab` |
 | Collection | `orders` |
 | Initial Dataset Size | 100,000 documents |
-| Additional Dataset Sizes | 500,000 and optionally 1,000,000 documents |
+| Additional Dataset Sizes | 500,000 documents |
 | Data Generation | Python |
 
 The dataset contains order-related information, including customer IDs, order status, product categories, country, payment methods, prices, quantities, and creation timestamps.
