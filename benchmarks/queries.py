@@ -1,7 +1,9 @@
 
-"""Shared MongoDB query workload for the S1-S4 benchmark."""
+"""Shared deterministic MongoDB query workload for S1-S4."""
+
 import random
 from datetime import datetime, timedelta, timezone
+
 from pymongo import DESCENDING
 
 STATUSES = ["paid", "pending", "cancelled", "shipped"]
@@ -13,7 +15,12 @@ MAX_D0_DAYS = 1053
 
 
 def get_query_workload(seed: int = 42, repetitions: int = 10) -> list[dict]:
-    """Return deterministic query specifications with fixed parameters."""
+    """
+    Return deterministic query parameters for eight query patterns.
+
+    Each repetition contains one instance of every query pattern.
+    The same returned workload must be reused across S1-S4.
+    """
     rng = random.Random(seed)
     workload = []
 
@@ -44,7 +51,10 @@ def get_query_workload(seed: int = 42, repetitions: int = 10) -> list[dict]:
             },
             {
                 "query_id": 3,
-                "filter": {"status": st, "price": {"$gte": lo, "$lte": hi}},
+                "filter": {
+                    "status": st,
+                    "price": {"$gte": lo, "$lte": hi},
+                },
                 "sort": {},
                 "limit": 0,
             },
@@ -62,7 +72,9 @@ def get_query_workload(seed: int = 42, repetitions: int = 10) -> list[dict]:
             },
             {
                 "query_id": 6,
-                "filter": {"created_at": {"$gte": d0, "$lte": d1}},
+                "filter": {
+                    "created_at": {"$gte": d0, "$lte": d1},
+                },
                 "sort": {},
                 "limit": 0,
             },
@@ -74,14 +86,17 @@ def get_query_workload(seed: int = 42, repetitions: int = 10) -> list[dict]:
             },
             {
                 "query_id": 8,
-                "filter": {"category": cat, "price": {"$gte": lo, "$lte": hi}},
+                "filter": {
+                    "category": cat,
+                    "price": {"$gte": lo, "$lte": hi},
+                },
                 "sort": {},
                 "limit": 0,
             },
         ]
 
-        for q in queries:
-            q["repetition"] = rep + 1
-            workload.append(q)
+        for query in queries:
+            query["repetition"] = rep + 1
+            workload.append(query)
 
     return workload

@@ -1,6 +1,6 @@
 {
-  "mongodb_version": "8.0.40",
-  "python_version": "3.13.18",
+  "mongodb_version": "8.3.18",
+  "python_version": "3.13.17",
   "database": "indexlab_practice",
   "collection": "practice_orders",
   "doc_count": 100000,
@@ -8,7 +8,7 @@
   "alpha": 0.05,
   "beta": 0.5,
   "write_sample": 500,
-  "runtime_seconds": 26.1267,
+  "runtime_seconds": 70.0828,
   "selected_indexes": [
     {
       "round": 1,
@@ -26,11 +26,30 @@
       "benefit_docs": 3249380,
       "benefit_pct": 40.62,
       "size_mb": 1.145,
-      "write_overhead_pct": 149.59,
-      "score": 0.225002
+      "write_overhead_pct": 0.0,
+      "score": 0.384187
     },
     {
       "round": 2,
+      "keys": [
+        [
+          "category",
+          1
+        ],
+        [
+          "price",
+          1
+        ]
+      ],
+      "index_name": "category_1_price_1",
+      "benefit_docs": 990680,
+      "benefit_pct": 20.85,
+      "size_mb": 1.668,
+      "write_overhead_pct": 63.49,
+      "score": 0.148867
+    },
+    {
+      "round": 3,
       "keys": [
         [
           "customer_id",
@@ -43,33 +62,10 @@
       ],
       "index_name": "customer_id_1_created_at_-1",
       "benefit_docs": 1999880,
-      "benefit_pct": 42.1,
+      "benefit_pct": 53.19,
       "size_mb": 1.988,
       "write_overhead_pct": 0.0,
-      "score": 0.382906
-    },
-    {
-      "round": 3,
-      "keys": [
-        [
-          "category",
-          1
-        ],
-        [
-          "status",
-          1
-        ],
-        [
-          "created_at",
-          -1
-        ]
-      ],
-      "index_name": "category_1_status_1_created_at_-1",
-      "benefit_docs": 1042510,
-      "benefit_pct": 37.9,
-      "size_mb": 1.176,
-      "write_overhead_pct": 9.36,
-      "score": 0.3428
+      "score": 0.483795
     },
     {
       "round": 4,
@@ -81,10 +77,10 @@
       ],
       "index_name": "created_at_1",
       "benefit_docs": 973220,
-      "benefit_pct": 56.97,
+      "benefit_pct": 55.29,
       "size_mb": 1.094,
-      "write_overhead_pct": 5.53,
-      "score": 0.526385
+      "write_overhead_pct": 0.01,
+      "score": 0.524251
     },
     {
       "round": 5,
@@ -100,10 +96,10 @@
       ],
       "index_name": "status_1_price_1",
       "benefit_docs": 236320,
-      "benefit_pct": 32.15,
+      "benefit_pct": 30.03,
       "size_mb": 1.648,
-      "write_overhead_pct": 26.39,
-      "score": 0.264759
+      "write_overhead_pct": 0.0,
+      "score": 0.277471
     }
   ]
 }

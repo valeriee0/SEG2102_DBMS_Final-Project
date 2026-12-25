@@ -1,0 +1,5 @@
+scenario,index_count,index_size_mb,mean_latency_ms,median_latency_ms,mean_docs_examined,mean_write_docs_per_second
+S1_no_index,0,0.9727,242.4157,244.6375,100000,106195.08
+S2_single_field,6,6.3125,153.9926,34.355,18382.4,22722.81
+S3_manual_ESR,8,11.3164,19.1183,18.1583,2121.09,13752.07
+S4_recommender,5,8.5156,89.3473,27.5098,7232.64,12758.73
